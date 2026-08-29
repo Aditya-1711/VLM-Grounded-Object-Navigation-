@@ -1,0 +1,77 @@
+# Phase 4 Benchmark Test Instruction Set
+
+instructions:
+  # --- Category 1A: Direct & Synonym Queries ---
+  - id: syn_01
+    text: "go to the green storage box"
+    category: "synonym"
+    expected_target: "green_box"
+    expected_status: "SUCCESS"
+
+  - id: syn_02
+    text: "navigate to the pillar in the middle"
+    category: "synonym"
+    expected_target: "pillar_center"
+    expected_status: "SUCCESS"
+
+  - id: syn_03
+    text: "find the office desk"
+    category: "synonym"
+    expected_target: "office_desk"
+    expected_status: "SUCCESS"
+
+  - id: syn_04
+    text: "go to the blue office chair"
+    category: "synonym"
+    expected_target: "blue_chair"
+    expected_status: "SUCCESS"
+
+  - id: syn_05
+    text: "navigate to the north pillar"
+    category: "synonym"
+    expected_target: "pillar_north"
+    expected_status: "SUCCESS"
+
+  # --- Category 1B: Ambiguous Queries ---
+  - id: amb_01
+    text: "go to the pillar"
+    category: "ambiguous"
+    expected_target: "AMBIGUOUS"
+    expected_status: "FAILED_AMBIGUOUS_QUERY"
+
+  - id: amb_02
+    text: "navigate to a chair"
+    category: "ambiguous"
+    expected_target: "AMBIGUOUS"
+    expected_status: "FAILED_AMBIGUOUS_QUERY"
+
+  # --- Category 1C: Absent Object Queries (Negative Controls) ---
+  - id: abs_01
+    text: "go to the red bicycle"
+    category: "absent"
+    expected_target: null
+    expected_status: "FAILED_OBJECT_NOT_FOUND"
+
+  - id: abs_02
+    text: "navigate to the sofa"
+    category: "absent"
+    expected_target: null
+    expected_status: "FAILED_OBJECT_NOT_FOUND"
+
+  - id: abs_03
+    text: "find the yellow sports car"
+    category: "absent"
+    expected_target: null
+    expected_status: "FAILED_OBJECT_NOT_FOUND"
+
+  - id: abs_04
+    text: "go to the elephant"
+    category: "absent"
+    expected_target: null
+    expected_status: "FAILED_OBJECT_NOT_FOUND"
+
+  - id: abs_05
+    text: "navigate to the human face"
+    category: "absent"
+    expected_target: null
+    expected_status: "FAILED_OBJECT_NOT_FOUND"
